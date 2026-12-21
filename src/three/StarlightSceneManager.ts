@@ -136,11 +136,12 @@ export class StarlightSceneManager {
 
   private init(): void {
     const testCanvas = document.createElement('canvas');
-    const hasWebGL = !!(testCanvas.getContext('webgl2') || testCanvas.getContext('webgl'));
-    if (!hasWebGL) {
+    const testGl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    if (!testGl) {
       this.callbacks.onWebGLUnavailable();
       return;
     }
+    testGl.getExtension('WEBGL_lose_context')?.loseContext();
 
     this.isSoftwareGl = this.detectSoftwareGl();
 

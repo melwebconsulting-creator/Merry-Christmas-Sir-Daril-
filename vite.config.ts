@@ -10,6 +10,22 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'ensure-content-js-order',
+        transformIndexHtml: {
+          order: 'post',
+          handler(html: string) {
+            const cleaned = html.replace(
+              /\s*<script[^>]*src="\.\/content\.js"[^>]*><\/script>\s*/gi,
+              '\n    ',
+            );
+            return cleaned.replace(
+              /(<script[^>]*type="module"[^>]*>)/i,
+              '<script src="./content.js"></script>\n    $1',
+            );
+          },
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

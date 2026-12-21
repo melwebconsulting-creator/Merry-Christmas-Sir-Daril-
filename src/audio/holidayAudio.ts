@@ -10,6 +10,16 @@ function midiToFreq(midi: number): number {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 
+function getAudioMimeType(src: string): string {
+  const clean = src.split('?')[0].toLowerCase();
+  if (clean.endsWith('.mp3')) return 'audio/mpeg';
+  if (clean.endsWith('.m4a')) return 'audio/mp4';
+  if (clean.endsWith('.ogg')) return 'audio/ogg';
+  if (clean.endsWith('.wav')) return 'audio/wav';
+  if (clean.endsWith('.mp4')) return 'video/mp4';
+  return 'audio/mpeg';
+}
+
 class HolidayAudioEngine {
   private audioEl: HTMLAudioElement | null = null;
   private fadeTimer: number | null = null;
@@ -29,15 +39,24 @@ class HolidayAudioEngine {
       audio.setAttribute('webkit-playsinline', 'true');
 
       // Track paths are configurable in content.js (relative paths for GitHub Pages)
-      const m4aSource = document.createElement('source');
-      m4aSource.src = MUSIC_CONFIG.primaryTrack;
-      m4aSource.type = 'audio/mp4';
-      audio.appendChild(m4aSource);
+      const candidates = Array.from(
+        new Set(
+          [
+            MUSIC_CONFIG.primaryTrack,
+            MUSIC_CONFIG.fallbackTrack,
+            MUSIC_CONFIG.videoFallbackTrack,
+          ].filter(Boolean),
+        ),
+      );
 
-      const mp4Source = document.createElement('source');
-      mp4Source.src = MUSIC_CONFIG.fallbackTrack;
-      mp4Source.type = 'video/mp4';
-      audio.appendChild(mp4Source);
+      for (const src of candidates) {
+        const source = document.createElement('source');
+        source.src = src;
+        source.type = getAudioMimeType(src);
+        audio.appendChild(source);
+      }
+
+      audio.load();
 
       audio.addEventListener('play', () => {
         this.isPlaying = true;

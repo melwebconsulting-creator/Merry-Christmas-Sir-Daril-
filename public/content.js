@@ -43,8 +43,8 @@ window.STORY_CONTENT = {
 
   // Background music file paths
   music: {
-    primaryTrack: "./assets/audio/star-ng-pasko.m4a",
-    fallbackTrack: "./assets/aistudio/melsic8_-_7680522081469009159_359d358f.mp4",
+    primaryTrack: "./assets/audio/star-ng-pasko.mp3",
+    fallbackTrack: "./assets/audio/star-ng-pasko.m4a",
   },
 
   // Decorative text on the 3D scene props

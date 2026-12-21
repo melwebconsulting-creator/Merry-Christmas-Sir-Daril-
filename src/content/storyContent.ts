@@ -171,9 +171,9 @@ export const UI_CONTENT = {
 };
 
 export const MUSIC_CONFIG = {
-  primaryTrack: raw.music?.primaryTrack || './assets/audio/star-ng-pasko.m4a',
-  fallbackTrack:
-    raw.music?.fallbackTrack || './assets/aistudio/melsic8_-_7680522081469009159_359d358f.mp4',
+  primaryTrack: raw.music?.primaryTrack || './assets/audio/star-ng-pasko.mp3',
+  fallbackTrack: raw.music?.fallbackTrack || './assets/audio/star-ng-pasko.m4a',
+  videoFallbackTrack: './assets/aistudio/melsic8_-_7680522081469009159_359d358f.mp4',
 };
 
 export const SCENE_PROPS_CONTENT = {
