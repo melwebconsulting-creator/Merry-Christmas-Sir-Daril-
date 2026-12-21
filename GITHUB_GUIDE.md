@@ -1,68 +1,38 @@
-# How to Edit Text & Publish on GitHub Pages
+# How to Publish on GitHub Pages (Easy 3-File Folder!)
 
-No browser edit mode, database, or login is needed. Every single message on the website is stored inside **`content.js`** so you can edit it directly!
+Your ready-to-upload website is now inside the **`docs/`** folder with the exact clean filenames:
 
----
-
-## Option A (Recommended): Automatic Deploy with GitHub Actions
-
-Use this if you pushed or synced the **entire project folder** to GitHub. GitHub will automatically build all 3D animations, letters, and the **Star Ng Pasko** background music for you.
-
-1. Make sure your repository includes these files:
-   - `.github/workflows/deploy.yml`
-   - `public/.nojekyll`
-   - `public/content.js`
-   - `public/assets/audio/star-ng-pasko.mp3` (and `.m4a` fallback)
-2. On GitHub, open your repository and go to:
-   **Settings → Pages → Build and deployment → Source → GitHub Actions**
-3. Push any change to `main` (or click **Actions → Deploy to GitHub Pages → Run workflow**).
-4. Wait ~1 minute for the green checkmark — your site will be live with **all 3D animations, letters, and music working**!
-5. Whenever you want to edit any text later, open **`public/content.js`** right on GitHub, change the wording inside the quotes, and commit — GitHub Pages automatically rebuilds and updates your live site.
+- `docs/index.html`
+- `docs/style.css`
+- `docs/script.js`
+- `docs/content.js` *(all your editable text & Taglish messages!)*
+- `docs/.nojekyll`
+- `docs/assets/audio/star-ng-pasko.mp3` *(and `.m4a` backup)*
 
 ---
 
-## Option B: Direct Upload (`dist/` folder only)
+## Easiest Way (No GitHub Actions Needed!)
 
-Use this only if you prefer uploading pre-built files instead of using GitHub Actions.
+1. Sync or push this project to GitHub (`Merry-Christmas-Sir-Daril-`).
+2. On GitHub, go to: **Settings → Pages → Build and deployment**
+3. Under **Source**, keep **Deploy from a branch**.
+4. Under **Branch**, select **`main`** and change the folder from `/ (root)` to **`/docs`**, then click **Save**.
+5. Wait ~1 minute and refresh your site — **all 3D animations, letters, and Star Ng Pasko music will play!**
 
-1. Run `npm run build` on your computer (or download the `dist/` folder).
-2. Upload **everything inside `dist/`** directly to the root of your GitHub repository:
-   - `index.html`
-   - `content.js`
-   - `.nojekyll`
-   - `assets/` (includes the compiled CSS, JavaScript, and the *Star Ng Pasko* MP3/M4A audio files)
-3. On GitHub, go to **Settings → Pages → Source: Deploy from a branch** and select `main` / `(root)`.
-4. Edit **`content.js`** directly on GitHub anytime to update your messages instantly!
+To edit your messages directly on GitHub later: open **`docs/content.js`**, edit any text inside quotes, and click **Commit changes**. (Also update `public/content.js` if you ever rebuild from source.)
 
 ---
 
-## Where to Edit Your Text
+## Alternative: Automatic GitHub Actions Build
 
-Inside `content.js`, every section is clearly numbered and labeled:
+If you prefer automatic rebuilds from `public/content.js`:
+1. Open **Settings → Pages → Source** and choose **GitHub Actions**.
+2. Push any change to `main` (it automatically runs `npm run build` using Node 22).
 
-1. **Section 1** — Website title, **Teacher's Name** (`teacherName`), **Signature** (`signature`), and **Credit** (`footerCredit`).
-   - Using `{TEACHER}` anywhere in a greeting automatically inserts the teacher's name!
-2. **Section 2** — Loading screen message, music title, and music file paths (`.mp3` primary + `.m4a` fallback).
-3. **Section 3** — Page labels and tap hints.
-4. **Section 4** — Opening greeting & button text.
-5. **Section 5** — Post Office mailbox message.
-6. **Section 6** — All three magical letters (headings, salutations, paragraphs, closings).
-7. **Section 7** — The 6 hidden Wishing Tree ornament messages.
-8. **Section 8** — Snow Globe quote & labels.
-9. **Section 9** — Midnight Clock 2027 transition text.
-10. **Section 10** — Fireworks Finale greeting.
-11. **Section 11** — Final Letter & closing signature.
+---
 
-### How to Add or Remove Paragraphs
+## Alternative: Upload Files Directly to Repo Root
 
-Every letter stores paragraphs inside square brackets `[ ... ]`. To add a paragraph, add a new quoted line ending with a comma:
-
-```js
-paragraphs: [
-  "First paragraph goes here.",
-  "Second paragraph goes here.",
-  "Third paragraph goes here.",
-],
-```
-
-To remove a paragraph, simply delete that line.
+If you want `index.html`, `style.css`, and `script.js` at the very top of your GitHub repo:
+1. Upload everything **inside `docs/`** (`index.html`, `style.css`, `script.js`, `content.js`, `.nojekyll`, and `assets/`) directly into your repository root.
+2. Keep **Settings → Pages → Branch: `main` → `/ (root)`**.

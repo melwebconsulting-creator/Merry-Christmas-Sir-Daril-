@@ -7,6 +7,21 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     base: './',
+    build: {
+      rollupOptions: {
+        output: {
+          entryFileNames: 'script.js',
+          chunkFileNames: 'script-[name].js',
+          assetFileNames: (assetInfo: {names?: string[]; name?: string}) => {
+            const firstName = assetInfo.names?.[0] || assetInfo.name || '';
+            if (firstName.endsWith('.css')) {
+              return 'style.css';
+            }
+            return 'assets/[name]-[hash][extname]';
+          },
+        },
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -41,6 +56,27 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+
+          // Mirror clean ready-to-serve files (index.html, style.css, script.js,
+          // content.js, .nojekyll, assets/audio) into docs/ for direct GitHub Pages hosting.
+          const docsDir = path.resolve(__dirname, 'docs');
+          if (fs.existsSync(distDir)) {
+            fs.rmSync(docsDir, {recursive: true, force: true});
+            fs.mkdirSync(docsDir, {recursive: true});
+            for (const entry of ['index.html', 'style.css', 'script.js', 'content.js', '.nojekyll']) {
+              const from = path.join(distDir, entry);
+              if (fs.existsSync(from)) {
+                fs.copyFileSync(from, path.join(docsDir, entry));
+              }
+            }
+            const distAudio = path.join(distDir, 'assets', 'audio');
+            if (fs.existsSync(distAudio)) {
+              fs.cpSync(distAudio, path.join(docsDir, 'assets', 'audio'), {
+                recursive: true,
+                force: true,
+              });
+            }
           }
         },
       },
