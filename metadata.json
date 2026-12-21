@@ -1,0 +1,6 @@
+{
+  "name": "The Christmas Starlight Express",
+  "description": "An interactive 3D Christmas and New Year 2027 storybook greeting dedicated to Sir, Daril Formanes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
